@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Siddhesh Varpe — Computer Vision Researcher &amp; Technical Writer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0B0F14;
+    --surface:#121820;
+    --surface-2:#1A222C;
+    --paper:#ECE8DE;
+    --paper-dim:#C9C4B6;
+    --muted:#8B96A3;
+    --rule:#262F3A;
+    --gold:#E3A857;
+    --gold-dim:#8A6A3E;
+    --cyan:#5EEAD4;
+    --rose:#C97B6C;
+    --max:1040px;
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--paper);
+    font-family:'Source Serif 4', serif;
+    font-size:17px;
+    line-height:1.65;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3,.display{
+    font-family:'Space Grotesk', sans-serif;
+    letter-spacing:-0.01em;
+  }
+
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+
+  a{color:var(--gold); text-decoration:none;}
+  a:hover{text-decoration:underline;}
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--cyan);
+    outline-offset:3px;
+    border-radius:2px;
+  }
+
+  .wrap{
+    max-width:var(--max);
+    margin:0 auto;
+    padding:0 28px;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:sticky; top:0; z-index:50;
+    background:rgba(11,15,20,0.86);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--rule);
+  }
+  nav .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    padding-top:14px; padding-bottom:14px;
+  }
+  .brand{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    font-size:15px;
+    color:var(--paper);
+    display:flex; align-items:center; gap:8px;
+  }
+  .brand .dot{width:8px;height:8px;background:var(--gold);border-radius:1px; display:inline-block;}
+  .navlinks{
+    display:flex; gap:22px; list-style:none; margin:0; padding:0;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    text-transform:uppercase;
+    letter-spacing:0.06em;
+  }
+  .navlinks a{color:var(--muted);}
+  .navlinks a:hover{color:var(--gold); text-decoration:none;}
+
+  @media (max-width:640px){
+    .navlinks{display:none;}
+  }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    overflow:hidden;
+    border-bottom:1px solid var(--rule);
+  }
+  #patchgrid{
+    position:absolute; inset:0;
+    display:grid;
+    grid-template-columns:repeat(16, 1fr);
+    grid-template-rows:repeat(9, 1fr);
+    z-index:0;
+  }
+  .patch{
+    background:var(--surface);
+    transition:background 220ms ease;
+    border-right:1px solid rgba(255,255,255,0.02);
+    border-bottom:1px solid rgba(255,255,255,0.02);
+  }
+  .hero-inner{
+    position:relative; z-index:2;
+    padding:120px 28px 90px;
+    max-width:var(--max);
+    margin:0 auto;
+    pointer-events:none;
+  }
+  .hero-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--cyan);
+    margin-bottom:18px;
+  }
+  .hero h1{
+    font-size:clamp(2.4rem, 6vw, 4.4rem);
+    font-weight:700;
+    margin:0 0 10px;
+    color:var(--paper);
+    text-shadow:0 2px 24px rgba(11,15,20,0.9);
+  }
+  .hero .role{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:clamp(1.05rem, 2.4vw, 1.4rem);
+    color:var(--paper-dim);
+    font-weight:500;
+    max-width:640px;
+    text-shadow:0 2px 20px rgba(11,15,20,0.9);
+  }
+  .hero .role em{
+    font-style:normal;
+    color:var(--gold);
+  }
+  .hero-meta{
+    margin-top:36px;
+    display:flex; flex-wrap:wrap; gap:18px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:13px;
+    color:var(--paper-dim);
+    pointer-events:auto;
+  }
+  .hero-meta a{color:var(--paper-dim); border-bottom:1px solid transparent;}
+  .hero-meta a:hover{color:var(--cyan); text-decoration:none; border-bottom:1px solid var(--cyan);}
+  .hero-caption{
+    position:absolute; right:28px; bottom:18px; z-index:2;
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    color:var(--muted);
+    letter-spacing:0.04em;
+    max-width:230px;
+    text-align:right;
+  }
+  @media (max-width:640px){
+    .hero-caption{display:none;}
+    .hero-inner{padding:90px 22px 60px;}
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    padding:64px 0;
+    border-bottom:1px solid var(--rule);
+  }
+  section:last-of-type{border-bottom:none;}
+  .section-head{
+    display:flex; align-items:baseline; gap:14px;
+    margin-bottom:30px;
+  }
+  .section-head h2{
+    font-size:1.5rem;
+    font-weight:600;
+    color:var(--paper);
+    margin:0;
+    white-space:nowrap;
+  }
+  .section-head .rule{
+    flex:1;
+    height:2px;
+    background:linear-gradient(90deg, var(--gold), transparent);
+  }
+  .section-head .idx{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--gold-dim);
+  }
+
+  .lede{
+    color:var(--paper-dim);
+    max-width:720px;
+    font-size:1.05rem;
+  }
+  .lede b{color:var(--paper); font-weight:600;}
+
+  /* ---------- TIMELINE (Experience) ---------- */
+  .timeline{
+    position:relative;
+    margin-top:8px;
+    padding-left:26px;
+    border-left:1px solid var(--rule);
+  }
+  .tl-item{
+    position:relative;
+    padding-bottom:34px;
+  }
+  .tl-item:last-child{padding-bottom:0;}
+  .tl-item::before{
+    content:"";
+    position:absolute;
+    left:-31px; top:6px;
+    width:9px; height:9px;
+    background:var(--gold);
+    border-radius:1px;
+    box-shadow:0 0 0 3px var(--ink);
+  }
+  .tl-date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--cyan);
+    letter-spacing:0.03em;
+  }
+  .tl-role{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.12rem;
+    font-weight:600;
+    color:var(--paper);
+    margin:4px 0 1px;
+  }
+  .tl-org{
+    color:var(--paper-dim);
+    font-style:italic;
+    font-size:0.96rem;
+    margin-bottom:10px;
+  }
+  .tl-item ul{
+    margin:0; padding-left:1.1em;
+    color:var(--paper-dim);
+  }
+  .tl-item li{margin-bottom:6px;}
+  .tl-item li::marker{color:var(--gold-dim);}
+  .tl-item b{color:var(--paper); font-weight:600;}
+
+  /* ---------- PUBLICATIONS ---------- */
+  .pub-list{display:flex; flex-direction:column; gap:2px;}
+  .pub{
+    display:grid;
+    grid-template-columns:120px 1fr;
+    gap:18px;
+    padding:18px 16px;
+    border-radius:6px;
+    transition:background 160ms ease;
+  }
+  .pub:hover{background:var(--surface);}
+  .status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    height:22px;
+    display:inline-flex; align-items:center; gap:6px;
+    align-self:start;
+  }
+  .status::before{content:""; width:7px; height:7px; border-radius:50%;}
+  .status.published::before{background:var(--gold); box-shadow:0 0 8px var(--gold);}
+  .status.published{color:var(--gold);}
+  .status.accepted::before{background:var(--cyan);}
+  .status.accepted{color:var(--cyan);}
+  .status.review::before{background:transparent; border:1.4px solid var(--rose);}
+  .status.review{color:var(--rose);}
+  .status.working::before{background:transparent; border:1.4px dashed var(--muted);}
+  .status.working{color:var(--muted);}
+
+  .pub-title{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    color:var(--paper);
+    font-size:1.02rem;
+    line-height:1.4;
+  }
+  .pub-venue{
+    margin-top:5px;
+    font-size:0.92rem;
+    color:var(--paper-dim);
+  }
+  .pub-venue .mono{color:var(--muted); font-size:0.82rem;}
+
+  @media (max-width:640px){
+    .pub{grid-template-columns:1fr; gap:8px;}
+  }
+
+  /* ---------- PROJECTS ---------- */
+  .grid-2{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:18px;
+  }
+  @media (max-width:720px){ .grid-2{grid-template-columns:1fr;} }
+
+  .card{
+    background:var(--surface);
+    border:1px solid var(--rule);
+    border-radius:8px;
+    padding:22px;
+    position:relative;
+    overflow:hidden;
+  }
+  .card::before{
+    content:"";
+    position:absolute; top:0; left:0; right:0; height:2px;
+    background:linear-gradient(90deg, var(--gold), var(--cyan));
+    opacity:0.7;
+  }
+  .card h3{
+    font-size:1.03rem;
+    color:var(--paper);
+    margin:0 0 8px;
+  }
+  .card p{
+    margin:0;
+    color:var(--paper-dim);
+    font-size:0.95rem;
+  }
+  .card b{color:var(--paper); font-weight:600;}
+
+  /* ---------- ACHIEVEMENTS ---------- */
+  .ach-list{list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:12px;}
+  .ach-list li{
+    display:flex; gap:14px; align-items:baseline;
+    color:var(--paper-dim);
+  }
+  .ach-list .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--ink);
+    background:var(--gold);
+    padding:2px 7px;
+    border-radius:3px;
+    white-space:nowrap;
+  }
+  .ach-list b{color:var(--paper); font-weight:600;}
+
+  /* ---------- SKILLS ---------- */
+  .skill-row{
+    display:grid;
+    grid-template-columns:170px 1fr;
+    gap:18px;
+    padding:12px 0;
+    border-top:1px solid var(--rule);
+  }
+  .skill-row:last-child{border-bottom:1px solid var(--rule);}
+  .skill-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--cyan);
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+    padding-top:3px;
+  }
+  .tags{display:flex; flex-wrap:wrap; gap:8px;}
+  .tag-pill{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--paper-dim);
+    border:1px solid var(--rule);
+    padding:5px 10px;
+    border-radius:4px;
+  }
+  @media (max-width:640px){
+    .skill-row{grid-template-columns:1fr; gap:8px;}
+  }
+
+  /* ---------- EDUCATION ---------- */
+  .edu{
+    display:grid; grid-template-columns:1fr auto; gap:6px 20px;
+    padding:16px 0;
+    border-top:1px solid var(--rule);
+    align-items:baseline;
+  }
+  .edu:last-child{border-bottom:1px solid var(--rule);}
+  .edu .school{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    color:var(--paper);
+    font-size:1.02rem;
+  }
+  .edu .date{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px;
+    color:var(--muted);
+  }
+  .edu .detail{color:var(--paper-dim); font-size:0.94rem; grid-column:1/2;}
+
+  /* ---------- FOOTER ---------- */
+  footer{
+    padding:50px 0 60px;
+    text-align:center;
+  }
+  footer .signoff{
+    font-family:'Space Grotesk', sans-serif;
+    font-size:1.3rem;
+    color:var(--paper);
+    margin-bottom:14px;
+  }
+  footer .foot-links{
+    display:flex; justify-content:center; gap:22px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--muted);
+    flex-wrap:wrap;
+  }
+  footer .foot-links a{color:var(--paper-dim);}
+  footer .copyright{
+    margin-top:30px;
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--muted);
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <div class="brand"><span class="dot"></span> S. VARPE</div>
+    <ul class="navlinks">
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#publications">Publications</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero" id="hero">
+  <div id="patchgrid" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">// self-attention over a career in vision</div>
+    <h1>Siddhesh&nbsp;Varpe</h1>
+    <p class="role">Computer Vision researcher &amp; technical writer — building <em>Vision Transformers</em>, evaluation metrics, and the documentation that explains them.</p>
+    <div class="hero-meta">
+      <a href="mailto:sidvilla1920@gmail.com">sidvilla1920@gmail.com</a>
+      <span>+91&nbsp;8857084197</span>
+      <a href="https://www.linkedin.com/in/siddhesh-varpe/" target="_blank" rel="noopener">linkedin.com/in/siddhesh-varpe</a>
+      <a href="https://github.com/siddhesh-varpe" target="_blank" rel="noopener">github.com/siddhesh-varpe</a>
+      <span>Mumbai, India</span>
+    </div>
+  </div>
+  <div class="hero-caption">move your cursor — each patch<br>re-weights like a query token</div>
+</header>
+
+<main class="wrap">
+
+  <section id="summary">
+    <div class="section-head"><h2>Summary</h2><span class="idx mono">01</span><div class="rule"></div></div>
+    <p class="lede">M.Tech in Computer Science with expertise in <b>Computer Vision, Vision Transformers, NLP, and Technical Documentation</b>. IEEE-published author with <b>one publication</b>, <b>three accepted papers</b>, and ongoing research in multimodal AI. Experience spans industrial AI solutions for <b>ABB</b> and <b>FANUC</b> robotic systems, structured documentation for <b>Ericsson</b> using DITA CMS, and scalable deep learning pipelines deployed on <b>Google Cloud Platform</b> across A100, L4, T4, and P100 GPUs.</p>
+  </section>
+
+  <section id="experience">
+    <div class="section-head"><h2>Experience</h2><span class="idx mono">02</span><div class="rule"></div></div>
+    <div class="timeline">
+
+      <div class="tl-item">
+        <div class="tl-date mono">JUL 2026 — PRESENT</div>
+        <div class="tl-role">Technical Writer</div>
+        <div class="tl-org">Aleido · India, On-site</div>
+        <ul>
+          <li>Develop structured technical documentation, including procedural and reference content, for complex engineering products using <b>DITA CMS</b> and structured authoring methodologies.</li>
+          <li>Collaborate with senior technical writers, subject matter experts, and engineering teams to produce clear, accurate, reusable documentation aligned with industry standards.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date mono">MAY 2026 — AUG 2026</div>
+        <div class="tl-role">Organising Committee Member — IEEE CHANDICON 2026</div>
+        <div class="tl-org">IEEE Chandigarh Subsection International Conference, PEC Chandigarh</div>
+        <ul>
+          <li>Served in the technical review support team for the IEEE Chandigarh Subsection.</li>
+          <li>Processed and reviewed <b>2,000+ research paper submissions</b> for plagiarism, IEEE formatting compliance, and author guideline requirements during first-decision screening.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date mono">JAN 2026 — MAR 2026</div>
+        <div class="tl-role">AI/ML Vision Engineer Intern</div>
+        <div class="tl-org">Terafac Technologies · On-site</div>
+        <ul>
+          <li>Designed and deployed end-to-end AI/ML and computer vision pipelines for industrial inspection and quality control using <b>OpenCV</b> and deep learning frameworks.</li>
+          <li>Built scalable ML workflows on <b>Google Cloud Platform</b>, leveraging A100, L4, T4, and P100 GPUs for large-scale training, inference, and 3D point cloud processing.</li>
+        </ul>
+      </div>
+
+      <div class="tl-item">
+        <div class="tl-date mono">OCT 2025 — DEC 2025</div>
+        <div class="tl-role">Organising Committee Member — WOPI 2025</div>
+        <div class="tl-org">PEC Chandigarh, in association with SPIE</div>
+        <ul>
+          <li>Served on the Publicity Team for the 4th Annual International Conference on Women in Optics and Photonics.</li>
+          <li>Led outreach to colleges across India, contributing to <b>300+ women attendees</b>.</li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="publications">
+    <div class="section-head"><h2>Publications</h2><span class="idx mono">03</span><div class="rule"></div></div>
+    <p class="lede" style="margin-bottom:22px;">Status reflects each paper's real position in the pipeline — not a ranking.</p>
+    <div class="pub-list">
+
+      <div class="pub">
+        <span class="status published">Published</span>
+        <div>
+          <div class="pub-title">User Acceptance Test Case Generation Using LLMs</div>
+          <div class="pub-venue">IEEE CASCON 2025 · pp. 532–538 · <span class="mono">DOI: <a href="https://doi.org/10.1109/CASCON66301.2025.00084" target="_blank" rel="noopener">10.1109/CASCON66301.2025.00084</a></span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="status accepted">Accepted</span>
+        <div>
+          <div class="pub-title">DGPA: Decoder-Guided Patch Attention in a Vision Transformer-LSTM Framework for Image Captioning</div>
+          <div class="pub-venue">8th International Conference on MIND-2026 · <span class="mono">Paper ID 190</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="status accepted">Accepted</span>
+        <div>
+          <div class="pub-title">MSPE-DeiT: A Vision Transformer-based Multimodal Framework for Skin Cancer Diagnosis</div>
+          <div class="pub-venue">IEEE Access · <span class="mono">Manuscript ID Access-2026-07317</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="status accepted">Accepted</span>
+        <div>
+          <div class="pub-title">CMIScore: A Cross-Modal Interaction Metric for Image Caption Evaluation</div>
+          <div class="pub-venue">IC3AI 2026 · <span class="mono">Paper ID 501</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="status review">Under Review</span>
+        <div>
+          <div class="pub-title">RefStyleCap: A Multi-Stage Reference-Guided Framework for Style-Aware Image Caption Generation in Narrative Domains</div>
+          <div class="pub-venue">The Visual Computer, Springer Nature · <span class="mono">Submission ID 63006bac-2810-40fa-b433-755bc1adc4d0</span></div>
+        </div>
+      </div>
+
+      <div class="pub">
+        <span class="status working">Working Paper</span>
+        <div>
+          <div class="pub-title">DC-ViTCAP: Disagreement-Conditioned Vision Transformer for Image Captioning</div>
+          <div class="pub-venue">Manuscript in preparation</div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="section-head"><h2>Projects</h2><span class="idx mono">04</span><div class="rule"></div></div>
+    <div class="grid-2">
+
+      <div class="card">
+        <h3>Documentation for Ericsson</h3>
+        <p>Modular, topic-based technical documentation for telecommunication products using <b>DITA CMS</b>, built in collaboration with engineering teams and subject matter experts.</p>
+      </div>
+
+      <div class="card">
+        <h3>Vision for ABB &amp; FANUC</h3>
+        <p>Computer vision solutions for industrial robotic systems, enabling automated weld seam inspection, defect detection, and 3D point cloud processing via deep learning pipelines on <b>GCP</b>.</p>
+      </div>
+
+      <div class="card">
+        <h3>Face-Tracking Smart Classroom</h3>
+        <p>An AI-powered attendance and classroom analytics system using <b>DeepFace</b> for recognition and real-time student engagement monitoring.</p>
+      </div>
+
+      <div class="card">
+        <h3>DGPA: Decoder-Guided Patch Attention</h3>
+        <p>A decoder-guided feedback mechanism for ViT-LSTM image captioning, improving caption quality across <b>BLEU, METEOR, ROUGE-L, and CIDEr</b> on Flickr8k.</p>
+      </div>
+
+      <div class="card">
+        <h3>CMIScore</h3>
+        <p>A cross-modal evaluation metric leveraging <b>ViT and SBERT</b> representations to improve semantic alignment and hallucination detection in image captions.</p>
+      </div>
+
+      <div class="card">
+        <h3>LLM-based UAT Generation</h3>
+        <p>Automated pipeline generating <b>10–60 structured UAT test cases</b> from SRS documents using LLMs — Gemma reached the highest relevance score of <b>0.86</b>.</p>
+      </div>
+
+      <div class="card" style="grid-column:1/-1;">
+        <h3>MSPE-DeiT: Skin Cancer Diagnosis</h3>
+        <p>A Vision Transformer-based multimodal diagnostic framework reaching <b>97.44% accuracy</b>, optimized with Docker deployment for <b>32% faster</b> inference on Intel CPUs.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="achievements">
+    <div class="section-head"><h2>Achievements</h2><span class="idx mono">05</span><div class="rule"></div></div>
+    <ul class="ach-list">
+      <li><span class="tag">TOP 14 / 700+</span> Intel AI Hackathon, IIT Kharagpur 2024</li>
+      <li><span class="tag">SMAPE 58.6</span> Amazon ML Challenge 2025</li>
+      <li><span class="tag">GOLD</span> HackerRank badge — Python / Problem Solving</li>
+      <li><span class="tag">HONORS</span> Minor specialisation in Data Science during B.E.</li>
+    </ul>
+  </section>
+
+  <section id="skills">
+    <div class="section-head"><h2>Skills</h2><span class="idx mono">06</span><div class="rule"></div></div>
+
+    <div class="skill-row">
+      <div class="skill-label">Programming</div>
+      <div class="tags"><span class="tag-pill">Python</span><span class="tag-pill">SQL</span><span class="tag-pill">C++</span></div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">ML / DL Libraries</div>
+      <div class="tags">
+        <span class="tag-pill">PyTorch</span><span class="tag-pill">Scikit-learn</span><span class="tag-pill">OpenCV</span>
+        <span class="tag-pill">HuggingFace Transformers</span><span class="tag-pill">Timm</span><span class="tag-pill">NumPy</span>
+        <span class="tag-pill">Pandas</span><span class="tag-pill">Matplotlib</span><span class="tag-pill">Seaborn</span><span class="tag-pill">Streamlit</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">Cloud &amp; DevOps</div>
+      <div class="tags">
+        <span class="tag-pill">GCP · Vertex AI</span><span class="tag-pill">Cloud Storage</span><span class="tag-pill">Compute Engine</span>
+        <span class="tag-pill">Docker</span><span class="tag-pill">GitHub</span><span class="tag-pill">Vercel</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">Research Areas</div>
+      <div class="tags">
+        <span class="tag-pill">Computer Vision</span><span class="tag-pill">Vision Transformers (ViT / DeiT)</span>
+        <span class="tag-pill">Image Captioning</span><span class="tag-pill">NLP</span><span class="tag-pill">LLMs</span>
+        <span class="tag-pill">Point Cloud Processing</span><span class="tag-pill">Medical Imaging</span>
+      </div>
+    </div>
+    <div class="skill-row">
+      <div class="skill-label">Soft Skills</div>
+      <div class="tags">
+        <span class="tag-pill">Research Communication</span><span class="tag-pill">Team Collaboration</span>
+        <span class="tag-pill">Project Management</span><span class="tag-pill">Analytical Thinking</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="section-head"><h2>Education</h2><span class="idx mono">07</span><div class="rule"></div></div>
+
+    <div class="edu">
+      <div class="school">Punjab Engineering College (PEC), Chandigarh</div>
+      <div class="date mono">AUG 2026</div>
+      <div class="detail">M.Tech. in Computer Science &amp; Engineering — CGPI 8.50</div>
+    </div>
+    <div class="edu">
+      <div class="school">Vidyalankar Institute of Technology (VIT), Mumbai</div>
+      <div class="date mono">MAR 2024</div>
+      <div class="detail">B.E. in Computer Engineering — CGPI 9.62 · Honors: Data Science</div>
+    </div>
+    <div class="edu">
+      <div class="school">Bharatiya Vidya Bhavans, Andheri</div>
+      <div class="date mono">APR 2019</div>
+      <div class="detail">HSC (Science) — 79.08%</div>
+    </div>
+    <div class="edu">
+      <div class="school">Fatimadevi English Highschool</div>
+      <div class="date mono">MAY 2017</div>
+      <div class="detail">SSC (Maharashtra State Board) — 85.40%</div>
+    </div>
+
+    <div style="margin-top:24px;">
+      <div class="skill-label" style="margin-bottom:10px;">Coursework</div>
+      <div class="tags">
+        <span class="tag-pill">Advanced DSA</span><span class="tag-pill">Operating Systems</span><span class="tag-pill">DBMS</span>
+        <span class="tag-pill">Compiler Design</span><span class="tag-pill">Advanced IoT</span><span class="tag-pill">Machine Learning</span>
+        <span class="tag-pill">Deep Learning</span><span class="tag-pill">Computer Vision</span><span class="tag-pill">Data Science</span>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer id="contact">
+  <div class="signoff">Let's talk vision, language, or the documentation in between.</div>
+  <div class="foot-links">
+    <a href="mailto:sidvilla1920@gmail.com">sidvilla1920@gmail.com</a>
+    <span>+91&nbsp;8857084197</span>
+    <a href="https://www.linkedin.com/in/siddhesh-varpe/" target="_blank" rel="noopener">LinkedIn</a>
+    <a href="https://github.com/siddhesh-varpe" target="_blank" rel="noopener">GitHub</a>
+  </div>
+  <div class="copyright">© 2026 Siddhesh Sanjay Varpe · Mumbai, India</div>
+</footer>
+
+<script>
+(function(){
+  var grid = document.getElementById('patchgrid');
+  var hero = document.getElementById('hero');
+  var cols = 16, rows = 9;
+  var patches = [];
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (var r = 0; r < rows; r++){
+    for (var c = 0; c < cols; c++){
+      var p = document.createElement('div');
+      p.className = 'patch';
+      grid.appendChild(p);
+      patches.push({el:p, r:r, c:c});
+    }
+  }
+
+  function lerpColor(t){
+    // t: 0 (far / ink) -> 1 (near / gold-cyan blend)
+    // ink surface -> mix of gold & cyan depending on quadrant-ish variance
+    var g = [227,168,87];   // gold
+    var cy = [94,234,212];  // cyan
+    var base = [18,24,32];  // surface
+    var mixGC = 0.5 + 0.5*Math.sin((t)*3.14159);
+    var accent = [
+      g[0]*mixGC + cy[0]*(1-mixGC),
+      g[1]*mixGC + cy[1]*(1-mixGC),
+      g[2]*mixGC + cy[2]*(1-mixGC)
+    ];
+    var out = [
+      base[0] + (accent[0]-base[0])*t,
+      base[1] + (accent[1]-base[1])*t,
+      base[2] + (accent[2]-base[2])*t
+    ];
+    return 'rgb(' + out.map(Math.round).join(',') + ')';
+  }
+
+  function setIdle(){
+    patches.forEach(function(p, i){
+      var t = 0.05 + 0.05*Math.sin(i*0.7);
+      p.el.style.background = lerpColor(Math.max(0, t));
+    });
+  }
+
+  function updateAttention(mx, my){
+    var rect = hero.getBoundingClientRect();
+    var gx = (mx / rect.width) * cols;
+    var gy = (my / rect.height) * rows;
+    patches.forEach(function(p){
+      var dx = (p.c + 0.5) - gx;
+      var dy = (p.r + 0.5) - gy;
+      var dist = Math.sqrt(dx*dx + dy*dy);
+      var t = Math.max(0, 1 - dist / 5.2);
+      t = Math.pow(t, 1.4);
+      p.el.style.background = lerpColor(t);
+    });
+  }
+
+  setIdle();
+
+  if (!reduceMotion){
+    hero.addEventListener('mousemove', function(e){
+      var rect = hero.getBoundingClientRect();
+      updateAttention(e.clientX - rect.left, e.clientY - rect.top);
+    });
+    hero.addEventListener('mouseleave', setIdle);
+
+    hero.addEventListener('touchmove', function(e){
+      if (e.touches && e.touches[0]){
+        var rect = hero.getBoundingClientRect();
+        updateAttention(e.touches[0].clientX - rect.left, e.touches[0].clientY - rect.top);
+      }
+    }, {passive:true});
+  }
+})();
+</script>
+
+</body>
+</html>
